@@ -1,33 +1,57 @@
-# OPC-Starter 工程深度档案
+# OPC-Starter 工程深度档案（全量版）
 
-> 目标：系统理解该工程如何通过规则、架构、验证、CI、评估实现“AI 可治理开发”。
+> 目标：完整理解该工程的“工程化约束体系”。  
+> 特点：每个关键文件均提供原文、作用分析、思想核心、风险边界、机器人迁移方法论。
 
-## 交付说明
+## 阅读入口
 
-本目录采用“原文 + 全量分析”结构，核心材料在：
+### 教材章节（先看这些）
 
-- `full-dossier.md`
+1. `01-rules-and-governance.md`
+2. `02-agent-runtime-and-protocol.md`
+3. `03-data-consistency-and-sync.md`
+4. `04-quality-gates-and-anti-entropy.md`
+5. `05-robot-migration-playbook.md`
 
-`full-dossier.md` 中每个文件都按以下结构展开：
+### 原文附录（再对照精读）
 
-1. 文件定位
-2. 原文全文（完整）
-3. 作用分析
-4. 思想核心
-5. 风险与边界
+1. `appendix-originals-part-1.md`（规则与文档原文）
+2. `appendix-originals-part-2.md`（AI 执行链路原文）
+3. `appendix-originals-part-3.md`（数据、测试、CI、评估原文）
+
+## 学习路径（从 0 到 1）
+
+1. 规则层：先理解边界、禁止项、分层方向、门禁命令
+2. 执行层：再理解 Agent Loop、SSE 协议、工具白名单与参数校验
+3. 一致性层：再理解 DataService 的离线队列、冲突解决、回放机制
+4. 防腐层：最后理解架构不变量测试、CI 与 IHS 趋势评估
+5. 迁移层：将方法迁移到机器人控制与通信工程
+
+## 文件分析模板（所有章节统一）
+
+每个文件都按以下结构分析：
+
+1. 文件职责与系统位置
+2. 原文讲解（按段落/代码块）
+3. 设计动机与技术取舍
+4. 与上下游模块的耦合关系
+5. 失败场景与维护要点
 6. 机器人迁移方法论
 
-## 学习建议顺序
+## 覆盖范围（重要工程化文件）
 
-1. 先读 `AGENTS.md`、`.cursor/rules/*.md`（规则层）
-2. 再读 `ai-assistant` + `sseClient` + `tool registry`（执行层）
-3. 再读 `DataService`（一致性层）
-4. 最后读 `architecture.test.ts` + `quality_check.sh` + workflows + `IHS.md`（防腐与维护层）
-
-## 面向你（机器人场景）的阅读目标
-
-- 学到“工程治理机制”，不是前端技术细节
-- 学到“如何约束 AI 输出边界”
-- 学到“如何用自动化抑制代码腐蚀”
-- 学到“如何加上强诊断闭环并持续迭代”
+- `AGENTS.md`
+- `docs/Architecture.md`
+- `docs/CONVENTIONS.md`
+- `docs/API.md`
+- `.cursor/rules/*.md`（6 个）
+- `app/supabase/functions/ai-assistant/{index,agentLoop,sse,tools}.ts`
+- `app/src/lib/agent/{sseClient,contextCompressor}.ts`
+- `app/src/lib/agent/tools/registry.ts`
+- `app/src/services/data/DataService.ts`
+- `app/src/test/architecture.test.ts`
+- `scripts/quality_check.sh`
+- `app/package.json`
+- `.github/workflows/{ci,pr-check,cypress-e2e}.yml`
+- `docs/IHS.md`
 
